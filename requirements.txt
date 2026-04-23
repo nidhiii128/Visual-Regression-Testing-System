@@ -1,0 +1,23 @@
+# Core image processing
+opencv-python>=4.8.0
+scikit-image>=0.21.0
+numpy>=1.24.0
+Pillow>=10.0.0
+# Web automation
+playwright>=1.40.0
+# Deep learning (optional autoencoder)
+torch>=2.1.0
+torchvision>=0.16.0
+# Reporting & visualization
+matplotlib>=3.7.0
+jinja2>=3.1.2
+# Config & CLI
+pyyaml>=6.0.1
+click>=8.1.7
+# Utilities
+scipy>=1.11.0
+tqdm>=4.66.0
+# Web dashboard  ← ADDED
+flask>=3.0.0
+# Production server (already in Procfile)
+gunicorn>=21.2.0

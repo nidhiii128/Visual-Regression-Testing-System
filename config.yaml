@@ -1,0 +1,70 @@
+# ============================================================
+# Hybrid Machine Vision System — Configuration
+# ============================================================
+
+capture:
+  resolutions:
+    - [1920, 1080]
+    - [1280, 720]
+    - [375, 812]      # Mobile (iPhone X)
+  timeout: 30000       # ms
+  wait_until: "networkidle"
+  full_page: true
+
+comparison:
+  ssim_weight: 0.4
+  feature_weight: 0.3
+  edge_weight: 0.3
+  pass_threshold: 0.85  # Final score >= this → PASS
+
+  ssim:
+    win_size: 7
+    multichannel: true
+
+  feature:
+    method: "ORB"        # ORB | SIFT
+    max_keypoints: 500
+    match_ratio: 0.75    # Lowe's ratio test
+
+  edge:
+    canny_low: 50
+    canny_high: 150
+
+alignment:
+  enabled: true
+  min_match_count: 10
+  homography_method: "RANSAC"
+  ransac_threshold: 5.0
+
+masking:
+  masks_file: "masks.yaml"   # Optional per-URL mask config
+  auto_mask:
+    enabled: true
+    runs_required: 3         # Runs needed to detect dynamic regions
+    instability_threshold: 0.05
+
+classification:
+  layout_shift_area_ratio: 0.15   # Region area / total area
+  color_change_ssim_threshold: 0.90
+  text_region_min_aspect: 3.0     # width/height ratio for text-like regions
+
+autoencoder:
+  enabled: false           # Set true to use deep learning stage
+  model_path: "models/autoencoder.pth"
+  latent_dim: 128
+  input_size: [256, 256]
+  reconstruction_threshold: 0.05
+
+reporting:
+  output_dir: "reports"
+  open_browser: false
+  include_heatmap: true
+  include_diff: true
+
+directories:
+  baseline: "baseline_images"
+  test: "test_images"
+  diff: "diff_images"
+  heatmaps: "heatmaps"
+  reports: "reports"
+  models: "models"
